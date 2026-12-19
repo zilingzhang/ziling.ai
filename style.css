@@ -481,8 +481,9 @@ a { color: inherit; }
 /* ── Patents Section ────────────────────────────── */
 .patents-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  align-items: start;
+  gap: 0.75rem 2rem;
 }
 
 .patent-table {
@@ -511,8 +512,14 @@ a { color: inherit; }
   vertical-align: top;
 }
 
+.patent-table :is(th, td):last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .patent-table a {
-  color: #906397;
+  color: #805288;
   text-decoration: none;
   font-family: 'SF Mono', 'Fira Code', monospace;
   font-size: 0.72rem;
@@ -529,7 +536,7 @@ a { color: inherit; }
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: #906397;
+  color: #805288;
   font-weight: 600;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
@@ -538,7 +545,6 @@ a { color: inherit; }
 .patent-group-label:first-of-type { margin-top: 0; }
 
 .patent-summary {
-  grid-column: 1 / -1;
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 0.78rem;
   color: #7a7570;
@@ -580,7 +586,6 @@ a { color: inherit; }
   .clawd-frame { width: 58%; right: -12px; }
   .paper-clawd { padding-left: 2rem; padding-right: 58%; }
   .skill-label { width: 110px; min-width: 110px; }
-  .patents-grid { grid-template-columns: 1fr; }
   .patent-table { font-size: 0.72rem; }
   .patent-table th, .patent-table td { padding: 0.35rem 0.4rem; }
 }
@@ -599,4 +604,16 @@ a { color: inherit; }
   .clawd-frame { width: 60%; right: -6px; }
   .paper-clawd { padding-left: 1.2rem; padding-right: 55%; }
   .skill-label { width: 90px; min-width: 90px; font-size: 0.72rem; }
+  .patent-table, .patent-table tbody { display: block; }
+  .patent-table { font-size: 0.82rem; }
+  .patent-table a { font-size: 0.78rem; }
+  .patent-table thead { position: absolute; clip-path: inset(50%); }
+  .patent-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .patent-table td { padding: 0; border: 0; }
+  .patent-table td:nth-child(2) { grid-area: 2 / 1 / 3 / -1; }
 }
