@@ -347,6 +347,11 @@ a { color: inherit; }
 
 /* ── Card Tags ────────────────────────────────── */
 .card-tag {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 0.65rem;
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 0.6rem;
   text-transform: uppercase;
@@ -354,6 +359,14 @@ a { color: inherit; }
   color: #906397;
   font-weight: 600;
   margin-bottom: 0.3rem;
+}
+.card-tag time {
+  color: #71695f;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  white-space: nowrap;
 }
 
 /* ── Writing + Destroyer ────────────────────────── */
@@ -381,11 +394,12 @@ a { color: inherit; }
 /* ── Bear Peak postcard ─────────────────────────── */
 .paper.bear-peak-card { container-type: inline-size; padding: 0; }
 .bear-peak-link {
+  --inset: 2.4rem;
   display: grid;
   grid-template-columns: min(43%, 17rem) 1fr;
   align-items: center;
   gap: 1.5rem;
-  padding: 1.75rem 1.75rem 1.75rem 0;
+  padding: 1.75rem var(--inset) 1.75rem 0;
   text-decoration: none;
 }
 .bear-peak-frame {
@@ -413,8 +427,12 @@ a { color: inherit; }
     transform: translateY(-3px) rotate(-1deg);
   }
 }
+@container (max-width: 30rem) {
+  .bear-peak-link { grid-template-columns: 39% 1fr; gap: 1rem; }
+  .bear-peak-link .card-tag { letter-spacing: 0.8px; column-gap: 0.4rem; }
+}
 @container (max-width: 25rem) {
-  .bear-peak-link { grid-template-columns: 1fr; gap: 1rem; padding: 1.4rem; }
+  .bear-peak-link { grid-template-columns: 1fr; padding: 1.4rem var(--inset); }
   .bear-peak-frame { margin: -1.8rem auto 0; width: 94%; transform: rotate(-2deg); }
 }
 
@@ -430,9 +448,9 @@ a { color: inherit; }
 
 /* ── Clawd Card ──────────────────────────────── */
 .clawd-frame {
-  position: absolute; top: 50%; right: -20px;
+  position: absolute; top: calc(50% + 1.5rem); right: -20px;
   transform: translateY(-50%) rotate(2deg);
-  width: 68%; z-index: 5;
+  width: min(55%, 23rem); z-index: 5;
 }
 .clawd-frame.visible { transform: translateY(-50%) rotate(2deg); }
 .clawd-mini-viewport {
@@ -464,7 +482,8 @@ a { color: inherit; }
   pointer-events: none; opacity: 0; transition: opacity 0.4s ease;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); z-index: 4;
 }
-.paper-clawd { padding-left: 2.4rem; padding-right: 60%; min-height: 18rem; }
+.paper-clawd { padding-left: 2.4rem; min-height: 18rem; }
+.paper-clawd p { max-width: 42%; }
 
 /* ── Full-width Sections (below 2-col grid) ────── */
 .section-full {
@@ -579,12 +598,13 @@ a { color: inherit; }
   .content::before { left: 0; }
   .desk-grid { grid-template-columns: 1fr; gap: 2rem; }
   .paper { padding: 1.8rem 2rem; }
+  .bear-peak-link { --inset: 2rem; }
   .destroyer-frame { width: 160px; left: -12px; }
   .paper-writing { padding-left: 11rem; }
   .netsmart-frame { width: 75px; left: -10px; }
   .paper-netsmart { padding-left: 6rem; }
-  .clawd-frame { width: 58%; right: -12px; }
-  .paper-clawd { padding-left: 2rem; padding-right: 58%; }
+  .clawd-frame { right: -12px; }
+  .paper-clawd { padding-left: 2rem; }
   .skill-label { width: 110px; min-width: 110px; }
   .patent-table { font-size: 0.72rem; }
   .patent-table th, .patent-table td { padding: 0.35rem 0.4rem; }
@@ -597,12 +617,13 @@ a { color: inherit; }
   .sidebar-name { font-size: 1.2rem; }
   .content { padding: 1.5rem 1rem; }
   .paper { padding: 1.4rem 1.2rem; }
+  .bear-peak-link { --inset: 1.2rem; }
   .destroyer-frame { width: 130px; left: -6px; }
   .paper-writing { padding-left: 9rem; }
   .netsmart-frame { width: 65px; left: -6px; }
   .paper-netsmart { padding-left: 5rem; }
-  .clawd-frame { width: 60%; right: -6px; }
-  .paper-clawd { padding-left: 1.2rem; padding-right: 55%; }
+  .clawd-frame { right: -6px; }
+  .paper-clawd { padding-left: 1.2rem; }
   .skill-label { width: 90px; min-width: 90px; font-size: 0.72rem; }
   .patent-table, .patent-table tbody { display: block; }
   .patent-table { font-size: 0.82rem; }
