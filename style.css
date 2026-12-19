@@ -378,6 +378,46 @@ a { color: inherit; }
 }
 .paper-writing p { font-size: 0.82rem; color: #7a7570; font-style: italic; }
 
+/* ── Bear Peak postcard ─────────────────────────── */
+.paper.bear-peak-card { container-type: inline-size; padding: 0; }
+.bear-peak-link {
+  display: grid;
+  grid-template-columns: min(43%, 17rem) 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.75rem 1.75rem 1.75rem 0;
+  text-decoration: none;
+}
+.bear-peak-frame {
+  margin-left: -1.25rem;
+  background: #fffdf7;
+  transform: rotate(-3deg);
+}
+.bear-peak-frame img { height: auto; }
+.bear-peak-link .paper-title { font-size: 1.2rem; }
+.bear-peak-link p { color: #655e56; }
+#bear-peak-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 600 0.8rem/1.5 system-ui, sans-serif;
+  color: #805288;
+}
+.bear-peak-link:focus-visible { outline: 2px solid #805288; outline-offset: 4px; }
+.bear-peak-link:is(:hover, :focus-visible) #bear-peak-play {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bear-peak-link:is(:hover, :focus-visible) .bear-peak-frame {
+    transform: translateY(-3px) rotate(-1deg);
+  }
+}
+@container (max-width: 25rem) {
+  .bear-peak-link { grid-template-columns: 1fr; gap: 1rem; padding: 1.4rem; }
+  .bear-peak-frame { margin: -1.8rem auto 0; width: 94%; transform: rotate(-2deg); }
+}
+
 /* ── Net Smart Card ────────────────────────────── */
 .netsmart-frame {
   position: absolute; top: 50%; left: -16px;
