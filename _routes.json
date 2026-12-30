@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/bear-peak", "/bear-peak/*"],
+  "exclude": []
+}
