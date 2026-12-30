@@ -38,6 +38,11 @@ export default {
     // Do not expose any staging or upload endpoints on the game host.
     const path = url.pathname.slice(mount.length) || "/";
     const landing = path === "/" || path === "/index.html";
+    // The book uses the live game's own module, without starting Unreal.
+    if (path === "/moon-cat" || path === "/moon-cat/" ||
+        (landing && ["mooncat", "moon-cat"].includes(url.searchParams.get("start")))) {
+      return env.ASSETS.fetch(new Request(new URL(mount + "/moon-cat", url), { method }));
+    }
     if (!landing && !shortcuts.has(path) && !/^\/(unreal|assets|video|downloads)\//.test(path)) {
       return new Response(null, { status: 404 });
     }
@@ -63,6 +68,14 @@ export default {
       "Cache-Control", "Vary", "Retry-After"
     ]);
     headers.set("X-Content-Type-Options", "nosniff");
+
+    // The portfolio's zone sets a four-hour browser TTL on cacheable file
+    // extensions. A new release can reuse the names of scripts and installers.
+    if (headers.get("Cache-Control")?.includes("no-cache")) {
+      headers.set("Cloudflare-CDN-Cache-Control", "no-store");
+      headers.set("Cache-Control", path.startsWith("/downloads/")
+        ? "private, no-store, no-transform" : "private, no-cache, must-revalidate");
+    }
 
     if (upstream.headers.has("Location")) {
       const next = new URL(upstream.headers.get("Location"), target);

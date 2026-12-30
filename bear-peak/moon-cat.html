@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/bear-peak/unreal/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#110e24">
+  <title>Aria’s Moon Cat · Bear Peak</title>
+  <meta name="description" content="Open Aria’s Moon Cat picture book. Play jigsaws, trace star paths, and draw under the night sky.">
+  <link rel="canonical" href="https://ziling.ai/bear-peak/moon-cat">
+  <link rel="icon" href="../mark.svg">
+  <style>
+    :root { color-scheme: dark; background: #110e24; color: #fff2d6; font: 1rem/1.5 system-ui, sans-serif }
+    body { margin: 0; overflow: hidden }
+    main { position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+      background: radial-gradient(ellipse at center, #372557, #110e24 76%) }
+    main[hidden] { display: none }
+    svg { width: 5rem; margin: auto; fill: #ffe295 }
+    h1 { font: bold clamp(2rem, 6vw, 3rem) Georgia, serif; margin: 1rem 0 0 }
+    p { color: #dcc9ff; margin: .6rem 1.25rem }
+    a { display: inline-block; padding: .75rem; color: #ffe295 }
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 96 88" aria-hidden="true">
+      <path d="M53 8A36 36 0 1 0 81 59 34 34 0 0 1 53 8Z"/>
+      <path d="M70 13Q71 30 86 32Q71 34 70 50Q68 34 54 32Q68 30 70 13M35 21Q36 29 42 30Q36 31 35 39Q34 31 27 30Q34 29 35 21"/>
+    </svg>
+    <h1>Aria’s Moon Cat</h1>
+    <p role="status">Opening the picture book…</p>
+    <div hidden><a href="/bear-peak/moon-cat">Try again</a><a href="/bear-peak">Back to Bear Peak</a></div>
+    <noscript>Turn on JavaScript to play.</noscript>
+  </main>
+  <div id="moon-cat" role="region" aria-label="Aria’s Moon Cat" hidden></div>
+  <script type="module">
+    const host = document.getElementById("moon-cat");
+    const cover = document.querySelector("main");
+    try {
+      // Read the current release's asset reference as text. Never execute the
+      // engine launcher or pin a second copy of the game to an older release.
+      const index = await fetch("./", {cache: "no-cache"});
+      if (!index.ok) throw Error("Bear Peak is unavailable");
+      const story = (await index.text()).match(/world\/mooncat\/story-[a-f0-9]{16}\.js\b/);
+      if (!story) throw Error("Missing book in the current release");
+      const game = await import(new URL(story[0], document.baseURI).href);
+      await game.prepare();
+      const snd = game.soundtrack();
+      const phone = matchMedia("(pointer: coarse)").matches;
+      const exit = where => location.assign(where === "explore" ? "/bear-peak?start=moon" : "/bear-peak");
+      const book = game.mount({host, exit, phone, snd});
+      // These exits lead to the main game when there is no 3D village behind the book.
+      const find = id => host.shadowRoot.getElementById(id);
+      find("explore").innerHTML = 'Fly to the Moon <kbd>E</kbd>';
+      find("fly").innerHTML = '<kbd>Enter</kbd> Bear Peak';
+      find("guide").textContent = "Choose a game with arrows and Space. E starts the Moon journey. Enter returns to Bear Peak.";
+      book.show();
+      cover.hidden = true;
+    } catch (error) {
+      console.error(error);
+      host.hidden = true;
+      cover.querySelector("p").textContent = "The book couldn’t load. Check your connection and try again.";
+      cover.querySelector("div").hidden = false;
+    }
+  </script>
+</body>
+</html>
